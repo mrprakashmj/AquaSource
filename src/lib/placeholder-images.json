@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero",
-      "description": "A stunning, wide-angle shot of a pristine mountain landscape with a crystal-clear lake in the foreground, evoking purity and nature.",
-      "imageUrl": "https://picsum.photos/seed/1/1920/1080",
-      "imageHint": "mountain lake"
+      "description": "A well-lit, modern storefront or interior of a shop specializing in premium bottled waters.",
+      "imageUrl": "https://picsum.photos/seed/9/1920/1080",
+      "imageHint": "water shop"
     },
     {
       "id": "product-alpine-pure",
