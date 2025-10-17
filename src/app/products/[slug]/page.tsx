@@ -86,10 +86,10 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                         className="flex items-center justify-between p-4 border rounded-md cursor-pointer hover:bg-secondary/50 has-[[data-state=checked]]:bg-secondary has-[[data-state=checked]]:border-primary"
                     >
                         <div>
-                            <p className="font-bold flex items-center gap-2">
+                            <div className="font-bold flex items-center gap-2">
                                 Subscribe & Save 15%
                                 <Badge className="bg-accent text-accent-foreground">Popular</Badge>
-                            </p>
+                            </div>
                             <p className="text-muted-foreground">Weekly, bi-weekly, or monthly delivery.</p>
                         </div>
                         <RadioGroupItem value="subscribe" id="subscribe" />
