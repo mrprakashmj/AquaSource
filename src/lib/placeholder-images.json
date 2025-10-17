@@ -10,7 +10,7 @@
       "id": "product-alpine-pure",
       "description": "A sleek glass bottle of Alpine Pure mineral water, glistening with condensation, set against a backdrop of snowy mountain peaks.",
       "imageUrl": "https://picsum.photos/seed/2/800/800",
-      "imageHint": "water bottle mountain"
+      "imageHint": "bottle mountains"
     },
     {
       "id": "product-vulcan-spring",
@@ -22,7 +22,7 @@
       "id": "product-ocean-deep",
       "description": "A bottle of Ocean Deep mineral water, with a deep blue tint, appearing as if submerged in the ocean with light filtering from above.",
       "imageUrl": "https://picsum.photos/seed/4/800/800",
-      "imageHint": "blue bottle"
+      "imageHint": "blue water"
     },
     {
       "id": "product-meadow-mist",
