@@ -34,7 +34,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           <CardTitle className="font-headline text-xl">{product.name}</CardTitle>
           <CardDescription>From {product.source}</CardDescription>
           <div className="flex justify-between items-center pt-2">
-            <p className="text-xl font-bold text-primary">${product.price.toFixed(2)}</p>
+            <p className="text-xl font-bold text-primary">₹{product.price.toFixed(2)}</p>
             <div className="flex items-center text-sm font-semibold text-primary opacity-0 group-hover:opacity-100 transition-opacity">
                 View Details <ArrowRight className="w-4 h-4 ml-1" />
             </div>

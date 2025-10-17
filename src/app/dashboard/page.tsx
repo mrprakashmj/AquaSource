@@ -36,7 +36,7 @@ export default function DashboardPage() {
                         <div className="flex-grow text-center sm:text-left">
                             <h3 className="text-xl font-bold font-headline">{lastOrder.name}</h3>
                             <p className="text-muted-foreground">{lastOrder.source}</p>
-                            <p className="text-lg font-semibold mt-1">${lastOrder.price.toFixed(2)}</p>
+                            <p className="text-lg font-semibold mt-1">₹{lastOrder.price.toFixed(2)}</p>
                         </div>
                         <Button size="lg" className="font-headline w-full sm:w-auto">Reorder Now</Button>
                     </div>

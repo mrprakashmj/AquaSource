@@ -43,7 +43,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
         <div className="space-y-6">
           <h1 className="text-4xl md:text-5xl font-headline font-bold">{product.name}</h1>
           <div className="flex items-center gap-4">
-            <p className="text-2xl font-bold text-primary">${product.price.toFixed(2)}</p>
+            <p className="text-2xl font-bold text-primary">₹{product.price.toFixed(2)}</p>
             <Badge variant="secondary" className="text-md">Source: {product.source}</Badge>
           </div>
           <p className="text-lg text-muted-foreground">{product.description}</p>
