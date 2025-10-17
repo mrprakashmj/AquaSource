@@ -3,73 +3,73 @@
     {
       "id": "hero",
       "description": "A well-lit, modern storefront or interior of a shop specializing in premium bottled waters.",
-      "imageUrl": "https://picsum.photos/seed/9/1920/1080",
+      "imageUrl": "/images/hero.jpg",
       "imageHint": "water shop"
     },
     {
       "id": "product-alpine-pure",
       "description": "A sleek glass bottle of Alpine Pure mineral water, glistening with condensation, set against a backdrop of snowy mountain peaks.",
-      "imageUrl": "https://picsum.photos/seed/2/800/800",
+      "imageUrl": "/images/product-alpine-pure.jpg",
       "imageHint": "bottle mountains"
     },
     {
       "id": "product-vulcan-spring",
       "description": "A dark, elegant bottle of Vulcan Spring water, with subtle hints of red and orange light reflecting off its surface, suggesting volcanic origins.",
-      "imageUrl": "https://picsum.photos/seed/3/800/800",
+      "imageUrl": "/images/product-vulcan-spring.jpg",
       "imageHint": "dark bottle"
     },
     {
       "id": "product-ocean-deep",
       "description": "A bottle of Ocean Deep mineral water, with a deep blue tint, appearing as if submerged in the ocean with light filtering from above.",
-      "imageUrl": "https://picsum.photos/seed/4/800/800",
+      "imageUrl": "/images/product-ocean-deep.jpg",
       "imageHint": "blue water"
     },
     {
       "id": "product-meadow-mist",
       "description": "A clear bottle of Meadow Mist water standing in a lush, green field with morning dew on the grass.",
-      "imageUrl": "https://picsum.photos/seed/5/800/800",
+      "imageUrl": "/images/product-meadow-mist.jpg",
       "imageHint": "bottle grass"
     },
     {
       "id": "product-glacial-flow",
       "description": "A bottle of Glacial Flow water with a light blue hue, next to a piece of clear ice, on a rocky surface.",
-      "imageUrl": "https://picsum.photos/seed/6/800/800",
+      "imageUrl": "/images/product-glacial-flow.jpg",
       "imageHint": "bottle ice"
     },
     {
       "id": "product-earth-essence",
       "description": "A bottle of Earth's Essence water with an earthy-toned label, resting on a mossy rock in a forest.",
-      "imageUrl": "https://picsum.photos/seed/7/800/800",
+      "imageUrl": "/images/product-earth-essence.jpg",
       "imageHint": "bottle forest"
     },
     {
       "id": "sustainability-page",
       "description": "A person's hands carefully holding a small green seedling, representing growth and environmental care.",
-      "imageUrl": "https://picsum.photos/seed/8/1200/800",
+      "imageUrl": "/images/sustainability-page.jpg",
       "imageHint": "hands seedling"
     },
     {
       "id": "avatar-1",
       "description": "Avatar of a reviewer.",
-      "imageUrl": "https://picsum.photos/seed/101/48/48",
+      "imageUrl": "/images/avatar-1.jpg",
       "imageHint": "person portrait"
     },
     {
       "id": "avatar-2",
       "description": "Avatar of a reviewer.",
-      "imageUrl": "https://picsum.photos/seed/102/48/48",
+      "imageUrl": "/images/avatar-2.jpg",
       "imageHint": "woman portrait"
     },
     {
       "id": "avatar-3",
       "description": "Avatar of a reviewer.",
-      "imageUrl": "https://picsum.photos/seed/103/48/48",
+      "imageUrl": "/images/avatar-3.jpg",
       "imageHint": "man portrait"
     },
     {
       "id": "review-photo-1",
       "description": "User-submitted photo of the Alpine Pure bottle on a kitchen counter.",
-      "imageUrl": "https://picsum.photos/seed/201/400/300",
+      "imageUrl": "/images/review-photo-1.jpg",
       "imageHint": "bottle kitchen"
     }
   ]
