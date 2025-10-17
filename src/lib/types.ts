@@ -1,0 +1,32 @@
+import type { LucideIcon } from 'lucide-react';
+
+export interface Product {
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+  source: string;
+  tds: number;
+  minerals: { name: string; icon: LucideIcon }[];
+  price: number;
+  imageId: string;
+  featured: boolean;
+}
+
+export interface Review {
+  id: string;
+  productId: string;
+  author: string;
+  rating: number;
+  comment: string;
+  date: string;
+  avatarId: string;
+  imageId?: string;
+}
+
+export type ImagePlaceholder = {
+    id: string;
+    description: string;
+    imageUrl: string;
+    imageHint: string;
+};
