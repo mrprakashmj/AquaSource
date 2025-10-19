@@ -3,13 +3,23 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { placeholderImages } from "@/lib/placeholder-images";
 import { Badge } from "@/components/ui/badge";
-import { Check, ChevronRight, Droplet, ShoppingCart } from "lucide-react";
+import { Check, ChevronRight, Droplet, ShoppingCart, Leaf, Zap, Shield, Bone, Brain } from "lucide-react";
 import ProductReviews from "@/components/products/product-reviews";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import DeliverySlotPicker from "@/components/products/delivery-slot-picker";
 import AddToCartButton from "@/components/products/add-to-cart-button";
+import type { LucideIcon } from "lucide-react";
+
+const iconMap: { [key: string]: LucideIcon } = {
+    Bone,
+    Zap,
+    Shield,
+    Leaf,
+    Droplets,
+    Brain
+};
 
 export default function ProductDetailPage({ params }: { params: { slug: string } }) {
   const product = products.find((p) => p.slug === params.slug);
@@ -54,12 +64,15 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 gap-4">
-                {product.minerals.map(mineral => (
-                  <div key={mineral.name} className="flex items-center gap-2">
-                    <mineral.icon className="w-5 h-5 text-primary" />
-                    <span>{mineral.name}</span>
-                  </div>
-                ))}
+                {product.minerals.map(mineral => {
+                  const IconComponent = iconMap[mineral.icon] || Droplet;
+                  return (
+                    <div key={mineral.name} className="flex items-center gap-2">
+                        <IconComponent className="w-5 h-5 text-primary" />
+                        <span>{mineral.name}</span>
+                    </div>
+                  );
+                })}
               </div>
               <p className="text-sm text-muted-foreground mt-4">Total Dissolved Solids (TDS): {product.tds} mg/L</p>
             </CardContent>

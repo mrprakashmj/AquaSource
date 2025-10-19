@@ -1,5 +1,4 @@
 import { Product, Review } from './types';
-import { Leaf, Droplets, Zap, Shield, Bone, Brain } from 'lucide-react';
 
 export const products: Product[] = [
   {
@@ -10,9 +9,9 @@ export const products: Product[] = [
     source: 'French Alps',
     tds: 300,
     minerals: [
-      { name: 'Calcium', icon: Bone },
-      { name: 'Magnesium', icon: Zap },
-      { name: 'Bicarbonate', icon: Shield },
+      { name: 'Calcium', icon: 'Bone' },
+      { name: 'Magnesium', icon: 'Zap' },
+      { name: 'Bicarbonate', icon: 'Shield' },
     ],
     price: 180,
     imageId: 'product-alpine-pure',
@@ -26,9 +25,9 @@ export const products: Product[] = [
     source: 'Vesuvius, Italy',
     tds: 1200,
     minerals: [
-      { name: 'Silica', icon: Leaf },
-      { name: 'Potassium', icon: Zap },
-      { name: 'Sodium', icon: Droplets },
+      { name: 'Silica', icon: 'Leaf' },
+      { name: 'Potassium', icon: 'Zap' },
+      { name: 'Sodium', icon: 'Droplets' },
     ],
     price: 250,
     imageId: 'product-vulcan-spring',
@@ -42,9 +41,9 @@ export const products: Product[] = [
     source: 'Pacific Ocean',
     tds: 800,
     minerals: [
-      { name: 'Magnesium', icon: Zap },
-      { name: 'Chloride', icon: Shield },
-      { name: 'Sodium', icon: Droplets },
+      { name: 'Magnesium', icon: 'Zap' },
+      { name: 'Chloride', icon: 'Shield' },
+      { name: 'Sodium', icon: 'Droplets' },
     ],
     price: 280,
     imageId: 'product-ocean-deep',
@@ -58,8 +57,8 @@ export const products: Product[] = [
     source: 'Cotswolds, UK',
     tds: 50,
     minerals: [
-        { name: 'Low Minerals', icon: Droplets },
-        { name: 'Neutral pH', icon: Shield },
+        { name: 'Low Minerals', icon: 'Droplets' },
+        { name: 'Neutral pH', icon: 'Shield' },
     ],
     price: 150,
     imageId: 'product-meadow-mist',
@@ -73,9 +72,9 @@ export const products: Product[] = [
     source: 'Greenland Ice Sheet',
     tds: 450,
     minerals: [
-        { name: 'Alkaline pH', icon: Shield },
-        { name: 'Potassium', icon: Zap },
-        { name: 'Lithium', icon: Brain },
+        { name: 'Alkaline pH', icon: 'Shield' },
+        { name: 'Potassium', icon: 'Zap' },
+        { name: 'Lithium', icon: 'Brain' },
     ],
     price: 300,
     imageId: 'product-glacial-flow',
@@ -89,9 +88,9 @@ export const products: Product[] = [
     source: 'Black Forest, Germany',
     tds: 650,
     minerals: [
-        { name: 'Calcium', icon: Bone },
-        { name: 'Sulfate', icon: Shield },
-        { name: 'Iron', icon: Zap },
+        { name: 'Calcium', icon: 'Bone' },
+        { name: 'Sulfate', icon: 'Shield' },
+        { name: 'Iron', icon: 'Zap' },
     ],
     price: 200,
     imageId: 'product-earth-essence',

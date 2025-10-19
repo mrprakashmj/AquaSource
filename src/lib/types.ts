@@ -7,7 +7,7 @@ export interface Product {
   description: string;
   source: string;
   tds: number;
-  minerals: { name: string; icon: LucideIcon }[];
+  minerals: { name: string; icon: string }[];
   price: number;
   imageId: string;
   featured: boolean;
