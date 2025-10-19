@@ -121,7 +121,7 @@ export default function DashboardPage() {
                   </h3>
                   <p className="text-muted-foreground">{lastOrder.source}</p>
                   <p className="text-lg font-semibold mt-1">
-                    ${lastOrder.price.toFixed(2)}
+                    ₹{lastOrder.price.toFixed(2)}
                   </p>
                 </div>
                 <Button
