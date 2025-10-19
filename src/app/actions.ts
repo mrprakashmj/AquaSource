@@ -11,8 +11,9 @@ import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 import { initializeApp, getApp, getApps } from "firebase/app";
 import { firebaseConfig } from "@/firebase/config";
-import { products } from "./lib/products";
-import { placeholderImages } from "./lib/placeholder-images";
+import { products } from "@/lib/products";
+import allPlaceholderImages from "@/lib/placeholder-images.json";
+const { placeholderImages } = allPlaceholderImages;
 
 export async function getQuizRecommendation(
   input: WaterFinderQuizInput
