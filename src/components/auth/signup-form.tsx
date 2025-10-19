@@ -1,12 +1,13 @@
+
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState, useEffect } from "react";
+import { useFormStatus } from "react-dom";
 import { signup } from "@/app/actions";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 import { AlertCircle, Loader2 } from "lucide-react";
 
@@ -22,7 +23,7 @@ function SubmitButton() {
 
 export function SignupForm() {
   const router = useRouter();
-  const [state, formAction] = useFormState(signup, { message: "" });
+  const [state, formAction] = useActionState(signup, { message: "" });
 
   useEffect(() => {
     if (state.message === "success") {
