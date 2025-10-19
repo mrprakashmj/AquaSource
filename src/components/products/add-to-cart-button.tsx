@@ -1,12 +1,14 @@
 'use client';
 
-import { createOrder } from '@/app/actions';
 import { Button } from '@/components/ui/button';
 import { useUser } from '@/firebase';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, ShoppingCart } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { products } from '@/lib/products';
+import allPlaceholderImages from "@/lib/placeholder-images.json";
+const { placeholderImages } = allPlaceholderImages;
 
 interface AddToCartButtonProps {
   productId: string;
@@ -26,17 +28,46 @@ export default function AddToCartButton({ productId, productName }: AddToCartBut
     }
 
     setIsLoading(true);
+    
     try {
-        const result = await createOrder({ userId: user.uid, productId });
-        if (result.success) {
-            toast({
-                title: 'Order Placed!',
-                description: `Your order for ${productName} has been placed.`,
-            });
-            router.push('/dashboard/orders');
-        } else {
-            throw new Error(result.message);
-        }
+      const product = products.find(p => p.id === productId);
+      if (!product) {
+        throw new Error("Product not found.");
+      }
+      const productImage = placeholderImages.find(p => p.id === product.imageId);
+
+      const newOrderItem = {
+        id: `item-${Date.now()}`,
+        mineralWaterId: product.id,
+        productName: product.name,
+        imageUrl: productImage?.imageUrl || '',
+        quantity: 1,
+        price: product.price,
+      };
+
+      const newOrder = {
+        id: `order-${Date.now()}`,
+        userId: user.uid,
+        orderDate: new Date().toISOString(),
+        totalAmount: product.price,
+        items: [newOrderItem],
+      };
+
+      // Get existing orders from local storage
+      const existingOrders = JSON.parse(localStorage.getItem('userOrders') || '[]');
+      
+      // Add the new order
+      const updatedOrders = [newOrder, ...existingOrders];
+
+      // Save back to local storage
+      localStorage.setItem('userOrders', JSON.stringify(updatedOrders));
+
+      toast({
+          title: 'Order Placed!',
+          description: `Your order for ${productName} has been placed.`,
+      });
+      router.push('/dashboard/orders');
+
     } catch (error: any) {
         toast({
             variant: "destructive",

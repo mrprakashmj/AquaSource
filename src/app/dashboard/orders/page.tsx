@@ -1,30 +1,14 @@
 'use client';
 
-import { useCollection, useUser, useMemoFirebase } from '@/firebase';
-import { collection, query, orderBy, Timestamp } from 'firebase/firestore';
-import { useFirestore } from '@/firebase/provider';
+import { useUser } from '@/firebase';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { AlertCircle, Package, ShoppingCart } from 'lucide-react';
+import { AlertCircle, ShoppingCart } from 'lucide-react';
 import Image from 'next/image';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-
-interface OrderItem {
-  id: string;
-  productName: string;
-  imageUrl: string;
-  quantity: number;
-  price: number;
-}
-
-interface Order {
-  id: string;
-  orderDate: Timestamp;
-  totalAmount: number;
-  items?: OrderItem[]; // This will be populated later
-}
+import type { Order, OrderItem } from '@/lib/types';
 
 function OrderSkeleton() {
     return (
@@ -48,29 +32,21 @@ function OrderSkeleton() {
 }
 
 function OrderCard({ order }: { order: Order }) {
-  const firestore = useFirestore();
-  const orderItemsQuery = useMemoFirebase(() => {
-    if (!order) return null;
-    return collection(firestore, `users/${order.userId}/orders/${order.id}/order_items`);
-  }, [firestore, order]);
-
-  const { data: items, isLoading: itemsLoading } = useCollection<OrderItem>(orderItemsQuery);
-
+  const items = order.items || [];
   return (
     <Card>
       <CardHeader className="flex flex-row justify-between items-start">
         <div>
           <CardTitle className="font-headline text-xl">Order #{order.id.slice(0, 7)}</CardTitle>
           <CardDescription>
-            {order.orderDate ? new Date(order.orderDate.seconds * 1000).toLocaleDateString() : 'Date not available'}
+            {order.orderDate ? new Date(order.orderDate).toLocaleDateString() : 'Date not available'}
           </CardDescription>
         </div>
         <p className="text-xl font-bold">₹{order.totalAmount.toFixed(2)}</p>
       </CardHeader>
       <CardContent>
-        {itemsLoading && <p>Loading items...</p>}
         <div className="space-y-4">
-        {items?.map(item => (
+        {items.map(item => (
           <div key={item.id} className="flex items-center gap-4 p-2 rounded-md border">
             <Image
               src={item.imageUrl || '/placeholder.svg'}
@@ -95,26 +71,32 @@ function OrderCard({ order }: { order: Order }) {
 
 export default function OrdersPage() {
   const { user, isUserLoading } = useUser();
-  const firestore = useFirestore();
   const router = useRouter();
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  const ordersQuery = useMemoFirebase(() => {
-    if (!user) return null;
-    return query(
-      collection(firestore, `users/${user.uid}/orders`),
-      orderBy('orderDate', 'desc')
-    );
-  }, [firestore, user]);
-
-  const { data: orders, isLoading: isOrdersLoading, error } = useCollection<Order>(ordersQuery);
 
   useEffect(() => {
     if (!isUserLoading && !user) {
       router.push('/login');
+      return;
+    }
+
+    if (user) {
+        try {
+            const localOrders = JSON.parse(localStorage.getItem('userOrders') || '[]');
+            const userOrders = localOrders.filter((order: Order) => order.userId === user.uid);
+            setOrders(userOrders);
+        } catch (e) {
+            setError("Failed to load orders from your device.");
+        } finally {
+            setIsLoading(false);
+        }
     }
   }, [user, isUserLoading, router]);
 
-  const isLoading = isUserLoading || isOrdersLoading;
+  const pageIsLoading = isUserLoading || isLoading;
 
   return (
     <div className="container mx-auto px-4 py-12">
@@ -124,22 +106,22 @@ export default function OrdersPage() {
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>Error</AlertTitle>
           <AlertDescription>
-            {error.message || "Failed to load orders."}
+            {error}
           </AlertDescription>
         </Alert>
       )}
       <div className="space-y-6">
-        {isLoading && (
+        {pageIsLoading && (
             <>
                 <OrderSkeleton />
                 <OrderSkeleton />
             </>
         )}
-        {!isLoading && orders && orders.length > 0 && orders.map(order => (
-          <OrderCard key={order.id} order={{ ...order, userId: user?.uid }} />
+        {!pageIsLoading && orders && orders.length > 0 && orders.map(order => (
+          <OrderCard key={order.id} order={order} />
         ))}
 
-        {!isLoading && (!orders || orders.length === 0) && (
+        {!pageIsLoading && (!orders || orders.length === 0) && (
             <div className="text-center py-16 border-2 border-dashed rounded-lg">
                 <ShoppingCart className="mx-auto h-12 w-12 text-muted-foreground" />
                 <h3 className="mt-4 text-lg font-medium">No Orders Yet</h3>
