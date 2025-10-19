@@ -5,8 +5,8 @@ export function Footer() {
   return (
     <footer className="bg-card border-t">
       <div className="container mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div className="md:col-span-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8">
+          <div className="md:col-span-2">
             <Link href="/" className="flex items-center gap-2 mb-4">
               <Droplets className="h-8 w-8 text-primary" />
               <span className="text-2xl font-bold font-headline">AquaSource</span>
@@ -32,18 +32,22 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="font-headline font-semibold mb-4">Follow Us</h4>
-            <div className="flex gap-4">
-              <Link href="#" aria-label="Twitter">
-                <Twitter className="w-6 h-6 text-muted-foreground hover:text-primary" />
-              </Link>
-              <Link href="#" aria-label="Facebook">
-                <Facebook className="w-6 h-6 text-muted-foreground hover:text-primary" />
-              </Link>
-              <Link href="#" aria-label="Instagram">
-                <Instagram className="w-6 h-6 text-muted-foreground hover:text-primary" />
-              </Link>
-            </div>
+            <h4 className="font-headline font-semibold mb-4">Contact</h4>
+            <ul className="space-y-2 text-sm">
+              <li><a href="tel:+911234567890" className="text-muted-foreground hover:text-primary">+91 123 456 7890</a></li>
+              <li><a href="mailto:support@aquasource.com" className="text-muted-foreground hover:text-primary">support@aquasource.com</a></li>
+              <li className="flex gap-4 pt-2">
+                <Link href="#" aria-label="Twitter">
+                  <Twitter className="w-5 h-5 text-muted-foreground hover:text-primary" />
+                </Link>
+                <Link href="#" aria-label="Facebook">
+                  <Facebook className="w-5 h-5 text-muted-foreground hover:text-primary" />
+                </Link>
+                <Link href="#" aria-label="Instagram">
+                  <Instagram className="w-5 h-5 text-muted-foreground hover:text-primary" />
+                </Link>
+              </li>
+            </ul>
           </div>
         </div>
         <div className="mt-8 border-t pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-muted-foreground">
