@@ -6,13 +6,12 @@ import {
   type WaterFinderQuizOutput,
 } from "@/ai/flows/water-finder-quiz";
 import { UserCredential, createUserWithEmailAndPassword } from "firebase/auth";
-import { doc, setDoc, collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { doc, setDoc, collection, addDoc, serverTimestamp, getFirestore, initializeApp, getApps, getApp } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
-import { initializeApp, getApp, getApps } from "firebase/app";
 import { firebaseConfig } from "@/firebase/config";
 import { products } from "@/lib/products";
 import allPlaceholderImages from "@/lib/placeholder-images.json";
+import { Order, OrderItem } from "@/lib/types";
 const { placeholderImages } = allPlaceholderImages;
 
 export async function getQuizRecommendation(
@@ -64,4 +63,26 @@ export async function signup(
   }
 
   return { message: "success" };
+}
+
+export async function createOrder(order: Omit<Order, 'id' | 'orderDate'>): Promise<{ success: boolean; message: string, orderId?: string }> {
+  const serverApp = getserverSideFirebaseApp();
+  const firestore = getFirestore(serverApp);
+
+  try {
+    const newOrderRef = await addDoc(collection(firestore, 'users', order.userId, 'orders'), {
+        ...order,
+        orderDate: serverTimestamp(),
+    });
+    
+    // Create order items as a subcollection
+    for (const item of order.items) {
+      await addDoc(collection(newOrderRef, 'order_items'), item);
+    }
+    
+    return { success: true, message: 'Order placed successfully!', orderId: newOrderRef.id };
+  } catch (error: any) {
+    console.error('Error creating order:', error);
+    return { success: false, message: error.message || 'Failed to place order.' };
+  }
 }

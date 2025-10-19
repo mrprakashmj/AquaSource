@@ -31,12 +31,19 @@ export type ImagePlaceholder = {
     imageHint: string;
 };
 
+export interface CustomerDetails {
+    name: string;
+    address: string;
+    phone: string;
+}
+
 export interface Order {
     id: string;
     userId: string;
     orderDate: any; // Using `any` to accommodate server timestamp
     totalAmount: number;
     items: OrderItem[];
+    customerDetails: CustomerDetails;
 }
   
 export interface OrderItem {

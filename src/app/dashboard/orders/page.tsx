@@ -41,7 +41,7 @@ function OrderCard({ order, onDelete }: { order: Order, onDelete: (orderId: stri
         <div>
           <CardTitle className="font-headline text-xl">Order #{order.id.slice(0, 7)}</CardTitle>
           <CardDescription>
-            {order.orderDate ? new Date(order.orderDate).toLocaleDateString() : 'Date not available'}
+            {order.orderDate ? new Date(order.orderDate.seconds * 1000).toLocaleDateString() : 'Date not available'}
           </CardDescription>
         </div>
         <div className="flex items-center gap-2">
