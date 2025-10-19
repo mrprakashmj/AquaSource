@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/dialog";
 import Link from "next/link";
 import { products } from "@/lib/products";
+import { Label } from "@/components/ui/label";
 
 const quizSchema = z.object({
   lifestyle: z.string({ required_error: "Please select a lifestyle." }),
