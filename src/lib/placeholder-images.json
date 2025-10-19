@@ -4,7 +4,7 @@
       "id": "hero",
       "description": "A well-lit, modern storefront or interior of a shop specializing in premium bottled waters.",
       "imageUrl": "/images/hero.jpg",
-      "imageHint": "water bottle"
+      "imageHint": "water shop"
     },
     {
       "id": "product-alpine-pure",
