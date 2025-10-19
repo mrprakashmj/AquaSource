@@ -4,11 +4,13 @@ import { useUser } from '@/firebase';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { AlertCircle, ShoppingCart } from 'lucide-react';
+import { AlertCircle, ShoppingCart, Trash2 } from 'lucide-react';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import type { Order, OrderItem } from '@/lib/types';
+import { Button } from '@/components/ui/button';
+import { useToast } from '@/hooks/use-toast';
 
 function OrderSkeleton() {
     return (
@@ -31,7 +33,7 @@ function OrderSkeleton() {
     )
 }
 
-function OrderCard({ order }: { order: Order }) {
+function OrderCard({ order, onDelete }: { order: Order, onDelete: (orderId: string) => void }) {
   const items = order.items || [];
   return (
     <Card>
@@ -42,7 +44,13 @@ function OrderCard({ order }: { order: Order }) {
             {order.orderDate ? new Date(order.orderDate).toLocaleDateString() : 'Date not available'}
           </CardDescription>
         </div>
-        <p className="text-xl font-bold">₹{order.totalAmount.toFixed(2)}</p>
+        <div className="flex items-center gap-2">
+            <p className="text-xl font-bold">₹{order.totalAmount.toFixed(2)}</p>
+            <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground" onClick={() => onDelete(order.id)}>
+                <Trash2 className="h-4 w-4" />
+                <span className="sr-only">Delete order</span>
+            </Button>
+        </div>
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
@@ -75,6 +83,7 @@ export default function OrdersPage() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const { toast } = useToast();
 
 
   useEffect(() => {
@@ -95,6 +104,25 @@ export default function OrdersPage() {
         }
     }
   }, [user, isUserLoading, router]);
+
+  const handleDeleteOrder = (orderId: string) => {
+    try {
+        const updatedOrders = orders.filter(order => order.id !== orderId);
+        setOrders(updatedOrders);
+        
+        const allOrders = JSON.parse(localStorage.getItem('userOrders') || '[]');
+        const remainingOrders = allOrders.filter((order: Order) => order.id !== orderId);
+        localStorage.setItem('userOrders', JSON.stringify(remainingOrders));
+        
+        toast({
+            title: "Order Deleted",
+            description: "The order has been removed from your history.",
+        });
+
+    } catch (e) {
+        setError("Failed to delete the order.");
+    }
+  };
 
   const pageIsLoading = isUserLoading || isLoading;
 
@@ -118,7 +146,7 @@ export default function OrdersPage() {
             </>
         )}
         {!pageIsLoading && orders && orders.length > 0 && orders.map(order => (
-          <OrderCard key={order.id} order={order} />
+          <OrderCard key={order.id} order={order} onDelete={handleDeleteOrder} />
         ))}
 
         {!pageIsLoading && (!orders || orders.length === 0) && (
