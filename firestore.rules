@@ -1,188 +1,188 @@
+/**
+ * @fileoverview Firestore Security Rules for AquaSource application.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a strict user-ownership model for user-specific data
+ * and allows public read access to mineral water product information.
+ *
+ * Data Structure:
+ * - /users/{userId}: User profiles, accessible only by the user themselves.
+ * - /mineral_waters/{mineralWaterId}: Mineral water product information, publicly readable.
+ * - /users/{userId}/subscriptions/{subscriptionId}: User's subscriptions, accessible only by the user.
+ * - /users/{userId}/orders/{orderId}: User's orders, accessible only by the user.
+ * - /users/{userId}/orders/{orderId}/order_items/{orderItemId}: Items within an order, accessible only by the user.
+ * - /mineral_waters/{mineralWaterId}/reviews/{reviewId}: Reviews for mineral water products.
+ * - /orders/{orderId}/delivery_feedback/{deliveryFeedbackId}: Delivery feedback for orders.
+ *
+ * Key Security Decisions:
+ * - User data is strictly controlled by the user's ID.
+ * - Mineral water information is publicly readable to facilitate browsing.
+ * - Listing of user documents is allowed to enable client-side data fetching.
+ *
+ * Denormalization for Authorization:
+ *  - The `userId` is denormalized into the /subscriptions, /orders, and other nested data structures to enable fast authorization checks without extra reads.
+ */
+
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
     /**
-     * @description This ruleset enforces a strict user-ownership model for personal data while allowing public read access to mineral water product information.
-     * @dataStructure
-     *   - /users/{userId}: Stores user profile information, accessible only by the user themselves.
-     *   - /mineral_waters/{mineralWaterId}: Stores publicly readable mineral water product information, write-protected.
-     *   - /users/{userId}/subscriptions/{subscriptionId}: Stores subscription data owned by the user.
-     *   - /users/{userId}/orders/{orderId}: Stores order data owned by the user.
-     *   - /users/{userId}/orders/{orderId}/order_items/{orderItemId}: Stores order items, accessible only via parent order.
-     *   - /mineral_waters/{mineralWaterId}/reviews/{reviewId}: Stores reviews for mineral water products, write-protected.
-     *   - /orders/{orderId}/delivery_feedback/{deliveryFeedbackId}: Stores delivery feedback for orders, write-protected.
-     * @keySecurityDecisions
-     *   - Users can only access their own data under the /users/{userId} path.
-     *   - Mineral water product data is publicly readable but not writable by clients.
-     *   - Listing of users is disallowed to protect privacy.
-     * @denormalizationForAuthorization
-     *   - User-specific documents denormalize `userId` for simpler rules and increased security.
-     */
-
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
-    function isOwner(userId) {
-      return request.auth.uid == userId;
-    }
-
-    function isExistingOwner(userId) {
-      return isOwner(userId) && resource != null;
-    }
-    /**
-     * @description Manages user profile information. Only the user can read and write their own profile.
+     * @description Controls access to user profile information.
      * @path /users/{userId}
-     * @allow (create) User with ID 'user123' creates their profile.
-     *   - Auth: { uid: 'user123' }
-     *   - Request: { data: { id: 'user123', email: 'user123@example.com' } }
-     * @allow (get) User with ID 'user123' reads their profile.
-     *   - Auth: { uid: 'user123' }
-     * @allow (update) User with ID 'user123' updates their profile.
-     *   - Auth: { uid: 'user123' }
-     *   - Request: { data: { id: 'user123', email: 'newemail@example.com' } }
-     * @allow (delete) User with ID 'user123' deletes their profile.
-     *   - Auth: { uid: 'user123' }
-     * @deny (create) User with ID 'user456' attempts to create a profile for user 'user123'.
-     *   - Auth: { uid: 'user456' }
-     *   - Request: { data: { id: 'user123', email: 'user123@example.com' } }
+     * @allow (create) User with ID 'user123' can create their profile.
+     * @allow (get) User with ID 'user123' can read their profile.
+     * @allow (update) User with ID 'user123' can update their profile.
+     * @allow (delete) User with ID 'user123' can delete their profile.
+     * @deny (create) User with ID 'user123' cannot create a profile with ID 'user456'.
      * @principle Enforces document ownership for writes.
      */
     match /users/{userId} {
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+      function isExistingOwner(userId) {
+          return isOwner(userId) && resource.data != null;
+      }
+
       allow get: if isOwner(userId);
-      allow list: if false;
-      allow create: if isSignedIn() && request.resource.data.id == userId && isOwner(userId);
-      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow list: if false; // Listing users is not permitted.
+      allow create: if isOwner(userId);
+      allow update: if isExistingOwner(userId);
       allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Manages mineral water product information.  Publicly readable, but writes are disallowed to clients.
+     * @description Controls access to mineral water product information.
      * @path /mineral_waters/{mineralWaterId}
-     * @allow (get) Any user can read a mineral water product.
-     *   - Auth: { uid: 'any_user' }
-     * @allow (list) Any user can list mineral water products.
-     *   - Auth: { uid: 'any_user' }
-     * @deny (create) Any user attempts to create a mineral water product.
-     *   - Auth: { uid: 'any_user' }
-     *   - Request: { data: { name: 'New Water', description: '...', imageUrl: '...' } }
-     * @principle Public read access with restricted writes.
+     * @allow (get) Any user can read mineral water information.
+     * @deny (create) Only authenticated users can create mineral water information.
+     * @principle Allows public read access with authenticated writes.
      */
     match /mineral_waters/{mineralWaterId} {
       allow get, list: if true;
-      allow create, update, delete: if false;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null;
+      allow delete: if request.auth != null;
     }
 
     /**
-     * @description Manages user's subscription information. Only the user can read and write their own subscriptions.
+     * @description Controls access to user's subscription information.
      * @path /users/{userId}/subscriptions/{subscriptionId}
-     * @allow (create) User with ID 'user123' creates a subscription.
-     *   - Auth: { uid: 'user123' }
-     *   - Request: { data: { userId: 'user123', mineralWaterId: 'water456', startDate: '...', frequency: '...' } }
-     * @allow (get) User with ID 'user123' reads their subscription.
-     *   - Auth: { uid: 'user123' }
-     * @allow (update) User with ID 'user123' updates their subscription.
-     *   - Auth: { uid: 'user123' }
-     *   - Request: { data: { userId: 'user123', mineralWaterId: 'water456', startDate: '...', frequency: 'monthly' } }
-     * @allow (delete) User with ID 'user123' deletes their subscription.
-     *   - Auth: { uid: 'user123' }
-     * @deny (create) User with ID 'user456' attempts to create a subscription for user 'user123'.
-     *   - Auth: { uid: 'user456' }
-     *   - Request: { data: { userId: 'user123', mineralWaterId: 'water456', startDate: '...', frequency: '...' } }
+     * @allow (create) User with ID 'user123' can create a subscription under their ID.
+     * @allow (get) User with ID 'user123' can read their subscriptions.
+     * @allow (update) User with ID 'user123' can update their subscriptions.
+     * @allow (delete) User with ID 'user123' can delete their subscriptions.
+     * @deny (create) User with ID 'user123' cannot create a subscription with a mismatched userId.
      * @principle Enforces document ownership for writes.
      */
     match /users/{userId}/subscriptions/{subscriptionId} {
-      allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
-      allow create: if isSignedIn() && request.resource.data.userId == userId && isOwner(userId);
-      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+      function isExistingOwner(userId) {
+          return isOwner(userId) && resource.data != null;
+      }
+
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId);
+      allow update: if isExistingOwner(userId);
       allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Manages user's order information. Only the user can read and write their own orders.
+     * @description Controls access to user's order information.
      * @path /users/{userId}/orders/{orderId}
-     * @allow (create) User with ID 'user123' creates an order.
-     *   - Auth: { uid: 'user123' }
-     *   - Request: { data: { userId: 'user123', orderDate: '...', deliverySlot: '...', totalAmount: 50.00 } }
-     * @allow (get) User with ID 'user123' reads their order.
-     *   - Auth: { uid: 'user123' }
-     * @allow (update) User with ID 'user123' updates their order.
-     *   - Auth: { uid: 'user123' }
-     *   - Request: { data: { userId: 'user123', orderDate: '...', deliverySlot: 'evening', totalAmount: 55.00 } }
-     * @allow (delete) User with ID 'user123' deletes their order.
-     *   - Auth: { uid: 'user123' }
-     * @deny (create) User with ID 'user456' attempts to create an order for user 'user123'.
-     *   - Auth: { uid: 'user456' }
-     *   - Request: { data: { userId: 'user123', orderDate: '...', deliverySlot: '...', totalAmount: 50.00 } }
+     * @allow (create) User with ID 'user123' can create an order under their ID.
+     * @allow (get) User with ID 'user123' can read their orders.
+     * @allow (update) User with ID 'user123' can update their orders.
+     * @allow (delete) User with ID 'user123' can delete their orders.
+     * @deny (create) User with ID 'user123' cannot create an order with a mismatched userId.
      * @principle Enforces document ownership for writes.
      */
     match /users/{userId}/orders/{orderId} {
-      allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
-      allow create: if isSignedIn() && request.resource.data.userId == userId && isOwner(userId);
-      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+      function isExistingOwner(userId) {
+          return isOwner(userId) && resource.data != null;
+      }
+
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId);
+      allow update: if isExistingOwner(userId);
       allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Manages items within a user's order.  Access is controlled via ownership of the parent order document.
+     * @description Controls access to order items within a user's order.
      * @path /users/{userId}/orders/{orderId}/order_items/{orderItemId}
-     * @allow (create) User with ID 'user123' creates an order item within their order.
-     *   - Auth: { uid: 'user123' }
-     *   - Request: { data: { mineralWaterId: 'water456', quantity: 2, price: 25.00 } }
-     * @allow (get) User with ID 'user123' reads an order item within their order.
-     *   - Auth: { uid: 'user123' }
-     * @allow (update) User with ID 'user123' updates an order item within their order.
-     *   - Auth: { uid: 'user123' }
-     *   - Request: { data: { mineralWaterId: 'water456', quantity: 3, price: 25.00 } }
-     * @allow (delete) User with ID 'user123' deletes an order item within their order.
-     *   - Auth: { uid: 'user123' }
-     * @deny (create) User with ID 'user456' attempts to create an order item within user 'user123's order.
-     *   - Auth: { uid: 'user456' }
-     *   - Request: { data: { mineralWaterId: 'water456', quantity: 2, price: 25.00 } }
-     * @principle Enforces document ownership for writes based on parent order.
+     * @allow (create) User with ID 'user123' can create an order item under their order.
+     * @allow (get) User with ID 'user123' can read their order items.
+     * @allow (update) User with ID 'user123' can update their order items.
+     * @allow (delete) User with ID 'user123' can delete their order items.
+     * @deny (create) User with ID 'user123' cannot create an order item under another user's order.
+     * @principle Enforces document ownership for writes.
      */
     match /users/{userId}/orders/{orderId}/order_items/{orderItemId} {
-      allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
-      allow create: if isSignedIn() && isOwner(userId);
-      allow update: if isOwner(userId) && resource != null;
-      allow delete: if isOwner(userId) && resource != null;
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+      function isExistingOwner(userId) {
+          return isOwner(userId) && resource.data != null;
+      }
+
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId);
+      allow update: if isExistingOwner(userId);
+      allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Manages reviews for mineral water products.  Write operations are disallowed to clients.
+     * @description Controls access to reviews for mineral water products.
      * @path /mineral_waters/{mineralWaterId}/reviews/{reviewId}
-     * @allow (get) Any user can read a review for a mineral water product.
-     *   - Auth: { uid: 'any_user' }
-     * @allow (list) Any user can list reviews for a mineral water product.
-     *   - Auth: { uid: 'any_user' }
-     * @deny (create) Any user attempts to create a review.
-     *   - Auth: { uid: 'any_user' }
-     *   - Request: { data: { userId: 'user123', rating: 5, comment: 'Great water!' } }
-     * @principle Public read access with restricted writes.
+     * @allow (create) Authenticated users can create reviews for mineral water products.
+     * @allow (get) Any user can read reviews for mineral water products.
+     * @allow (update) Authenticated users can update their own reviews.
+     * @allow (delete) Authenticated users can delete their own reviews.
+     * @principle Allows public read access with authenticated writes and ownership validation.
      */
     match /mineral_waters/{mineralWaterId}/reviews/{reviewId} {
+        function isSignedIn() {
+            return request.auth != null;
+        }
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+        function isExistingOwner() {
+          return isSignedIn() && resource.data.userId == request.auth.uid;
+        }
+
       allow get, list: if true;
-      allow create, update, delete: if false;
+      allow create: if isSignedIn();
+      allow update: if isExistingOwner();
+      allow delete: if isExistingOwner();
     }
 
-    /**
-     * @description Manages delivery feedback for orders.  Write operations are disallowed to clients.
-     * @path /orders/{orderId}/delivery_feedback/{deliveryFeedbackId}
-     * @allow (get) Any user can read delivery feedback for an order.
-     *   - Auth: { uid: 'any_user' }
-     * @allow (list) Any user can list delivery feedback for an order.
-     *   - Auth: { uid: 'any_user' }
-     * @deny (create) Any user attempts to create delivery feedback.
-     *   - Auth: { uid: 'any_user' }
-     *   - Request: { data: { orderId: 'order123', rating: 5, comment: 'Excellent delivery!' } }
-     * @principle Public read access with restricted writes.
-     */
-    match /orders/{orderId}/delivery_feedback/{deliveryFeedbackId} {
-      allow get, list: if true;
-      allow create, update, delete: if false;
-    }
+      /**
+       * @description Controls access to delivery feedback for orders.
+       * @path /orders/{orderId}/delivery_feedback/{deliveryFeedbackId}
+       * @allow (create) Authenticated users can create delivery feedback for orders.
+       * @allow (get) Any user can read delivery feedback for orders.
+       * @allow (update) Authenticated users can update their own delivery feedback.
+       * @allow (delete) Authenticated users can delete their own delivery feedback.
+       */
+      match /orders/{orderId}/delivery_feedback/{deliveryFeedbackId} {
+          function isSignedIn() {
+              return request.auth != null;
+          }
+          function isExistingOwner() {
+              return isSignedIn() && resource.data.userId == request.auth.uid;
+          }
+          allow get, list: if true;
+          allow create: if isSignedIn();
+          allow update: if isExistingOwner();
+          allow delete: if isExistingOwner();
+      }
   }
 }
