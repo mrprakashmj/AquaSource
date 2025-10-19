@@ -10,11 +10,10 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useUser } from '@/firebase';
-import { createOrder } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
-import { Product } from '@/lib/types';
+import { Order, OrderItem, Product } from '@/lib/types';
 import allPlaceholderImages from "@/lib/placeholder-images.json";
 const { placeholderImages } = allPlaceholderImages;
 
@@ -56,41 +55,58 @@ export function CustomerDetailsDialog({ isOpen, onOpenChange, product }: Custome
     
     setIsSubmitting(true);
 
-    const productImage = placeholderImages.find(p => p.id === product.imageId);
+    try {
+        const productImage = placeholderImages.find(p => p.id === product.imageId);
 
-    const newOrderItem = {
-        id: `item-${Date.now()}`,
-        mineralWaterId: product.id,
-        productName: product.name,
-        imageUrl: productImage?.imageUrl || '',
-        quantity: 1,
-        price: product.price,
-    };
+        const newOrderItem: OrderItem = {
+            id: `item-${Date.now()}`,
+            mineralWaterId: product.id,
+            productName: product.name,
+            imageUrl: productImage?.imageUrl || '',
+            quantity: 1,
+            price: product.price,
+        };
 
-    const orderData = {
-      userId: user.uid,
-      totalAmount: product.price,
-      items: [newOrderItem],
-      customerDetails: data,
-    };
+        const newOrder: Order = {
+          id: `order-${Date.now()}`,
+          userId: user.uid,
+          orderDate: { seconds: Math.floor(Date.now() / 1000) }, // Mimic Firestore timestamp
+          totalAmount: product.price,
+          items: [newOrderItem],
+          customerDetails: data,
+        };
 
-    const result = await createOrder(orderData);
-    
-    setIsSubmitting(false);
+        // Get existing orders from local storage, or initialize an empty array
+        const existingOrders: Order[] = JSON.parse(localStorage.getItem('userOrders') || '[]');
+        
+        // Add the new order
+        existingOrders.push(newOrder);
 
-    if (result.success) {
-      toast({
-        title: 'Order Placed!',
-        description: `Your order for ${product.name} has been placed.`,
-      });
-      onOpenChange(false);
-      router.push('/dashboard/orders');
-    } else {
-      toast({
-        variant: 'destructive',
-        title: 'Uh oh! Something went wrong.',
-        description: result.message || 'Could not place order.',
-      });
+        // Save back to local storage
+        localStorage.setItem('userOrders', JSON.stringify(existingOrders));
+
+        toast({
+            title: 'Order Placed!',
+            description: `Your order for ${product.name} has been placed.`,
+        });
+
+        // Set a flag to show feedback modal on next page load
+        localStorage.setItem('aquasource_delivery_feedback_due', 'true');
+        localStorage.removeItem('aquasource_delivery_feedback_given');
+
+
+        onOpenChange(false);
+        router.push('/dashboard/orders');
+
+    } catch (error) {
+        console.error("Failed to save order to local storage", error);
+        toast({
+            variant: 'destructive',
+            title: 'Uh oh! Something went wrong.',
+            description: 'Could not save the order to your device.',
+        });
+    } finally {
+        setIsSubmitting(false);
     }
   };
 

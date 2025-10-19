@@ -66,27 +66,3 @@ export async function signup(
 
   return { message: "success" };
 }
-
-export async function createOrder(order: Omit<Order, 'id' | 'orderDate'>): Promise<{ success: boolean; message: string, orderId?: string }> {
-  const serverApp = getserverSideFirebaseApp();
-  const firestore = getFirestore(serverApp);
-
-  try {
-    const { items, ...orderData } = order;
-    
-    const newOrderRef = await addDoc(collection(firestore, 'users', order.userId, 'orders'), {
-        ...orderData,
-        orderDate: serverTimestamp(),
-    });
-    
-    // Create order items as a subcollection
-    for (const item of items) {
-      await addDoc(collection(newOrderRef, 'order_items'), item);
-    }
-    
-    return { success: true, message: 'Order placed successfully!', orderId: newOrderRef.id };
-  } catch (error: any) {
-    console.error('Error creating order:', error);
-    return { success: false, message: error.message || 'Failed to place order.' };
-  }
-}
