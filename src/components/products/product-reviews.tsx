@@ -4,7 +4,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { placeholderImages } from "@/lib/placeholder-images";
-import { Star, Award } from "lucide-react";
+import { Star, Award, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Textarea } from "../ui/textarea";
 import { useState } from "react";
@@ -81,6 +81,14 @@ export default function ProductReviews({ productId }: ProductReviewsProps) {
     setNewComment("");
   };
 
+  const handleDeleteReview = (reviewId: string) => {
+    setDisplayedReviews(displayedReviews.filter(review => review.id !== reviewId));
+    toast({
+        title: "Review Deleted",
+        description: "The review has been removed.",
+    });
+  };
+
   return (
     <div className="space-y-12">
       <div>
@@ -97,12 +105,17 @@ export default function ProductReviews({ productId }: ProductReviewsProps) {
                       <AvatarFallback>{review.author.charAt(0)}</AvatarFallback>
                     </Avatar>
                     <div className="flex-grow">
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-start justify-between">
                         <div>
                           <p className="font-semibold">{review.author}</p>
                           <p className="text-sm text-muted-foreground">{review.date}</p>
                         </div>
-                        <StarRating rating={review.rating} />
+                        <div className="flex items-center gap-2">
+                            <StarRating rating={review.rating} />
+                            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleDeleteReview(review.id)}>
+                                <Trash2 className="w-4 h-4 text-muted-foreground" />
+                            </Button>
+                        </div>
                       </div>
                       <p className="mt-4 text-muted-foreground">{review.comment}</p>
                     </div>
