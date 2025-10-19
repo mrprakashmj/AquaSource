@@ -72,13 +72,15 @@ export async function createOrder(order: Omit<Order, 'id' | 'orderDate'>): Promi
   const firestore = getFirestore(serverApp);
 
   try {
+    const { items, ...orderData } = order;
+    
     const newOrderRef = await addDoc(collection(firestore, 'users', order.userId, 'orders'), {
-        ...order,
+        ...orderData,
         orderDate: serverTimestamp(),
     });
     
     // Create order items as a subcollection
-    for (const item of order.items) {
+    for (const item of items) {
       await addDoc(collection(newOrderRef, 'order_items'), item);
     }
     
