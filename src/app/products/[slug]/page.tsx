@@ -17,7 +17,7 @@ const iconMap: { [key: string]: LucideIcon } = {
     Zap,
     Shield,
     Leaf,
-    Droplets,
+    Droplet,
     Brain
 };
 

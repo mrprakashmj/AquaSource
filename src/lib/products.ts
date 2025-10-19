@@ -27,7 +27,7 @@ export const products: Product[] = [
     minerals: [
       { name: 'Silica', icon: 'Leaf' },
       { name: 'Potassium', icon: 'Zap' },
-      { name: 'Sodium', icon: 'Droplets' },
+      { name: 'Sodium', icon: 'Droplet' },
     ],
     price: 250,
     imageId: 'product-vulcan-spring',
@@ -43,7 +43,7 @@ export const products: Product[] = [
     minerals: [
       { name: 'Magnesium', icon: 'Zap' },
       { name: 'Chloride', icon: 'Shield' },
-      { name: 'Sodium', icon: 'Droplets' },
+      { name: 'Sodium', icon: 'Droplet' },
     ],
     price: 280,
     imageId: 'product-ocean-deep',
@@ -57,7 +57,7 @@ export const products: Product[] = [
     source: 'Cotswolds, UK',
     tds: 50,
     minerals: [
-        { name: 'Low Minerals', icon: 'Droplets' },
+        { name: 'Low Minerals', icon: 'Droplet' },
         { name: 'Neutral pH', icon: 'Shield' },
     ],
     price: 150,
