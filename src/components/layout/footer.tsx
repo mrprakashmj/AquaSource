@@ -34,7 +34,7 @@ export function Footer() {
           <div>
             <h4 className="font-headline font-semibold mb-4">Contact</h4>
             <ul className="space-y-2 text-sm">
-              <li><a href="tel:+911234567890" className="text-muted-foreground hover:text-primary">+91 123 456 7890</a></li>
+              <li><a href="tel:+919597704035" className="text-muted-foreground hover:text-primary">+91 9597704035</a></li>
               <li><a href="mailto:support@aquasource.com" className="text-muted-foreground hover:text-primary">support@aquasource.com</a></li>
               <li className="flex gap-4 pt-2">
                 <Link href="#" aria-label="Twitter">
