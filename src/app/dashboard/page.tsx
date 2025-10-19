@@ -148,7 +148,7 @@ export default function DashboardPage() {
                 View your past orders and track their status.
               </p>
               <Button variant="outline" className="w-full" asChild>
-                <Link href="#">View History</Link>
+                <Link href="/dashboard/orders">View History</Link>
               </Button>
             </CardContent>
           </Card>

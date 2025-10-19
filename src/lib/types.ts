@@ -30,3 +30,20 @@ export type ImagePlaceholder = {
     imageUrl: string;
     imageHint: string;
 };
+
+export interface Order {
+    id: string;
+    userId: string;
+    orderDate: any; // Using `any` to accommodate server timestamp
+    totalAmount: number;
+    items: OrderItem[];
+}
+  
+export interface OrderItem {
+    id: string;
+    mineralWaterId: string;
+    productName: string;
+    imageUrl: string;
+    quantity: number;
+    price: number;
+}

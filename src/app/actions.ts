@@ -6,11 +6,13 @@ import {
   type WaterFinderQuizOutput,
 } from "@/ai/flows/water-finder-quiz";
 import { UserCredential, createUserWithEmailAndPassword } from "firebase/auth";
-import { doc, setDoc } from "firebase/firestore";
+import { doc, setDoc, collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 import { initializeApp, getApp, getApps } from "firebase/app";
 import { firebaseConfig } from "@/firebase/config";
+import { products } from "./lib/products";
+import { placeholderImages } from "./lib/placeholder-images";
 
 export async function getQuizRecommendation(
   input: WaterFinderQuizInput
@@ -52,16 +54,51 @@ export async function signup(
 
   try {
     const userRef = doc(firestore, `users/${userCredential.user.uid}`);
-    // Use setDoc for server-side operations
     await setDoc(userRef, {
       email: userCredential.user.email,
       id: userCredential.user.uid
     }, { merge: true });
   } catch (e: any) {
-    // This part of the function may fail if the firestore rules are not set up correctly.
-    // In the event of failure, we'll proceed without creating a user document.
     return { message: `User created, but failed to save to database: ${e.message}` };
   }
 
   return { message: "success" };
+}
+
+export async function createOrder(
+  { userId, productId }: { userId: string; productId: string }
+): Promise<{ success: boolean, message: string }> {
+  const product = products.find(p => p.id === productId);
+  if (!product) {
+    return { success: false, message: "Product not found." };
+  }
+  
+  const serverApp = getserverSideFirebaseApp();
+  const firestore = getFirestore(serverApp);
+
+  try {
+    // 1. Create the main order document
+    const orderRef = await addDoc(collection(firestore, `users/${userId}/orders`), {
+      userId: userId,
+      orderDate: serverTimestamp(),
+      deliverySlot: "Standard Shipping", // Placeholder
+      totalAmount: product.price,
+    });
+
+    const productImage = placeholderImages.find(p => p.id === product.imageId);
+
+    // 2. Create the order item in the subcollection
+    await addDoc(collection(orderRef, 'order_items'), {
+      mineralWaterId: product.id,
+      productName: product.name,
+      imageUrl: productImage?.imageUrl || '',
+      quantity: 1, // Default to 1 for now
+      price: product.price,
+    });
+    
+    return { success: true, message: "Order created successfully!" };
+  } catch (e: any) {
+    console.error("Order creation failed:", e);
+    return { success: false, message: e.message || "Failed to create order." };
+  }
 }

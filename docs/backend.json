@@ -120,13 +120,6 @@
         "totalAmount": {
           "type": "number",
           "description": "The total amount of the order."
-        },
-        "orderItems": {
-          "type": "array",
-          "description": "Items included in the order.",
-          "items": {
-            "type": "string"
-          }
         }
       },
       "required": [
@@ -134,8 +127,7 @@
         "userId",
         "orderDate",
         "deliverySlot",
-        "totalAmount",
-        "orderItems"
+        "totalAmount"
       ]
     },
     "OrderItem": {
@@ -151,25 +143,30 @@
           "type": "string",
           "description": "Reference to MineralWater. (Relationship: MineralWater 1:N OrderItem)"
         },
+        "productName": {
+            "type": "string",
+            "description": "Denormalized name of the mineral water product."
+        },
+        "imageUrl": {
+            "type": "string",
+            "description": "Denormalized image URL of the product."
+        },
         "quantity": {
           "type": "number",
           "description": "Quantity of water that the user ordered."
         },
         "price": {
           "type": "number",
-          "description": "Price of the water."
-        },
-        "orderId": {
-          "type": "string",
-          "description": "Reference to Order. (Relationship: Order 1:N OrderItem)"
+          "description": "Price of the water at time of order."
         }
       },
       "required": [
         "id",
         "mineralWaterId",
+        "productName",
+        "imageUrl",
         "quantity",
-        "price",
-        "orderId"
+        "price"
       ]
     },
     "Review": {
@@ -270,11 +267,11 @@
       },
       "description": "Stores user's order information. Secured based on user id. Includes denormalized 'userId' for authorization independence."
     },
-    "/orders/{orderId}/order_items/{orderItemId}": {
+    "/users/{userId}/orders/{orderId}/order_items/{orderItemId}": {
       "schema": {
         "$ref": "#/backend/entities/OrderItem"
       },
-      "description": "Stores items within an order. Includes denormalized 'orderId' for authorization independence."
+      "description": "Stores items within an order. Secured based on user id."
     },
     "/mineral_waters/{mineralWaterId}/reviews/{reviewId}": {
       "schema": {
