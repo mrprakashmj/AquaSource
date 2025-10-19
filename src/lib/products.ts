@@ -107,8 +107,7 @@ export const reviews: Review[] = [
     rating: 5,
     comment: 'Alpine Pure is my go-to water. It\'s so crisp and refreshing. I feel instantly hydrated. The subscription service is a lifesaver!',
     date: 'June 15, 2024',
-    avatarId: 'avatar-1',
-    imageId: 'review-photo-1'
+    avatarId: 'avatar-1'
   },
   {
     id: 'r2',

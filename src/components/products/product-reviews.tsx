@@ -1,15 +1,15 @@
 "use client";
-import { reviews } from "@/lib/products";
+import { reviews as initialReviews } from "@/lib/products";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { placeholderImages } from "@/lib/placeholder-images";
 import { Star, Award } from "lucide-react";
-import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { Textarea } from "../ui/textarea";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { Review } from "@/lib/types";
 
 interface ProductReviewsProps {
   productId: string;
@@ -38,7 +38,10 @@ const StarRating = ({ rating, setRating, className }: { rating: number, setRatin
 );
 
 export default function ProductReviews({ productId }: ProductReviewsProps) {
-  const productReviews = reviews.filter((r) => r.productId === productId);
+  const [displayedReviews, setDisplayedReviews] = useState<Review[]>(() => 
+    initialReviews.filter((r) => r.productId === productId)
+  );
+
   const [newRating, setNewRating] = useState(0);
   const [newComment, setNewComment] = useState("");
   const { toast } = useToast();
@@ -53,12 +56,20 @@ export default function ProductReviews({ productId }: ProductReviewsProps) {
         });
         return;
     }
-    // In a real app, you'd send this to your backend
-    console.log({
-      productId,
+    
+    // Create a new review object
+    const newReview: Review = {
+      id: `r${Date.now()}`,
+      productId: productId,
+      author: "New Reviewer", // In a real app, this would come from user data
       rating: newRating,
       comment: newComment,
-    });
+      date: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
+      avatarId: 'avatar-1', // Default avatar
+    };
+
+    // Add the new review to the top of the list
+    setDisplayedReviews([newReview, ...displayedReviews]);
 
     toast({
         title: "Review Submitted!",
@@ -75,7 +86,7 @@ export default function ProductReviews({ productId }: ProductReviewsProps) {
       <div>
         <h2 className="text-3xl font-headline font-bold mb-8">Customer Reviews</h2>
         <div className="space-y-8">
-          {productReviews.map((review) => {
+          {displayedReviews.map((review) => {
             const avatar = placeholderImages.find((p) => p.id === review.avatarId);
             return (
               <Card key={review.id} className="bg-background">
