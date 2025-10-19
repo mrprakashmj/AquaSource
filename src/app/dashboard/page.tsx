@@ -1,3 +1,4 @@
+"use client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { products } from "@/lib/products";
@@ -5,14 +6,34 @@ import Image from "next/image";
 import { placeholderImages } from "@/lib/placeholder-images";
 import { History, Star, Truck } from "lucide-react";
 import Link from "next/link";
+import { useUser } from "@/firebase";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export default function DashboardPage() {
+    const { user, isUserLoading } = useUser();
+    const router = useRouter();
     const lastOrder = products[0];
     const lastOrderImage = placeholderImages.find(p => p.id === lastOrder.imageId);
 
+    useEffect(() => {
+        if (!isUserLoading && !user) {
+            router.push('/login');
+        }
+    }, [user, isUserLoading, router]);
+
+    if (isUserLoading || !user) {
+        return (
+            <div className="flex justify-center items-center h-screen">
+                <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-primary"></div>
+            </div>
+        );
+    }
+
   return (
     <div className="container mx-auto px-4 py-12">
-      <h1 className="text-4xl font-headline font-bold mb-8">My Dashboard</h1>
+      <h1 className="text-4xl font-headline font-bold mb-2">My Dashboard</h1>
+      <p className="text-muted-foreground mb-8">Welcome back, {user.email}!</p>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2">

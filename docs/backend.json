@@ -1,7 +1,6 @@
 {
   "entities": {
     "User": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "User",
       "type": "object",
       "description": "Represents a user of the AquaSource application.",
@@ -22,7 +21,6 @@
       ]
     },
     "MineralWater": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "MineralWater",
       "type": "object",
       "description": "Represents a mineral water product offered by AquaSource.",
@@ -58,7 +56,6 @@
       ]
     },
     "Subscription": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Subscription",
       "type": "object",
       "description": "Represents a user's subscription to a mineral water product.",
@@ -99,7 +96,6 @@
       ]
     },
     "Order": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Order",
       "type": "object",
       "description": "Represents an order placed by a user.",
@@ -143,7 +139,6 @@
       ]
     },
     "OrderItem": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "OrderItem",
       "type": "object",
       "description": "Represents a mineral water item for sale.",
@@ -178,7 +173,6 @@
       ]
     },
     "Review": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Review",
       "type": "object",
       "description": "Represents a review for a mineral water product.",
@@ -218,7 +212,6 @@
       ]
     },
     "DeliveryFeedback": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "DeliveryFeedback",
       "type": "object",
       "description": "Represents feedback given after a delivery.",
@@ -249,145 +242,51 @@
   },
   "auth": {
     "providers": [
-      "password",
-      "anonymous"
+      "password"
     ]
   },
   "firestore": {
-    "structure": [
-      {
-        "path": "/users/{userId}",
-        "definition": {
-          "entityName": "User",
-          "schema": {
-            "$ref": "#/backend/entities/User"
-          },
-          "description": "Stores user profile information. Secured based on user id. Includes denormalized 'userId' for authorization independence in subcollections.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            }
-          ]
-        }
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/backend/entities/User"
       },
-      {
-        "path": "/mineral_waters/{mineralWaterId}",
-        "definition": {
-          "entityName": "MineralWater",
-          "schema": {
-            "$ref": "#/backend/entities/MineralWater"
-          },
-          "description": "Stores mineral water product information.",
-          "params": [
-            {
-              "name": "mineralWaterId",
-              "description": "The unique identifier for the mineral water product."
-            }
-          ]
-        }
+      "description": "Stores user profile information. Secured based on user id. Includes denormalized 'userId' for authorization independence in subcollections."
+    },
+    "/mineral_waters/{mineralWaterId}": {
+      "schema": {
+        "$ref": "#/backend/entities/MineralWater"
       },
-      {
-        "path": "/users/{userId}/subscriptions/{subscriptionId}",
-        "definition": {
-          "entityName": "Subscription",
-          "schema": {
-            "$ref": "#/backend/entities/Subscription"
-          },
-          "description": "Stores user's subscription information. Secured based on user id.  Includes denormalized 'userId' for authorization independence.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "subscriptionId",
-              "description": "The unique identifier for the subscription."
-            }
-          ]
-        }
+      "description": "Stores mineral water product information."
+    },
+    "/users/{userId}/subscriptions/{subscriptionId}": {
+      "schema": {
+        "$ref": "#/backend/entities/Subscription"
       },
-      {
-        "path": "/users/{userId}/orders/{orderId}",
-        "definition": {
-          "entityName": "Order",
-          "schema": {
-            "$ref": "#/backend/entities/Order"
-          },
-          "description": "Stores user's order information. Secured based on user id. Includes denormalized 'userId' for authorization independence.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "orderId",
-              "description": "The unique identifier for the order."
-            }
-          ]
-        }
+      "description": "Stores user's subscription information. Secured based on user id.  Includes denormalized 'userId' for authorization independence."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": {
+        "$ref": "#/backend/entities/Order"
       },
-      {
-        "path": "/orders/{orderId}/order_items/{orderItemId}",
-        "definition": {
-          "entityName": "OrderItem",
-          "schema": {
-            "$ref": "#/backend/entities/OrderItem"
-          },
-          "description": "Stores items within an order. Includes denormalized 'orderId' for authorization independence.",
-          "params": [
-            {
-              "name": "orderId",
-              "description": "The unique identifier for the order."
-            },
-            {
-              "name": "orderItemId",
-              "description": "The unique identifier for the order item."
-            }
-          ]
-        }
+      "description": "Stores user's order information. Secured based on user id. Includes denormalized 'userId' for authorization independence."
+    },
+    "/orders/{orderId}/order_items/{orderItemId}": {
+      "schema": {
+        "$ref": "#/backend/entities/OrderItem"
       },
-      {
-        "path": "/mineral_waters/{mineralWaterId}/reviews/{reviewId}",
-        "definition": {
-          "entityName": "Review",
-          "schema": {
-            "$ref": "#/backend/entities/Review"
-          },
-          "description": "Stores reviews for mineral water products. Includes denormalized 'mineralWaterId' for authorization independence.",
-          "params": [
-            {
-              "name": "mineralWaterId",
-              "description": "The unique identifier for the mineral water product."
-            },
-            {
-              "name": "reviewId",
-              "description": "The unique identifier for the review."
-            }
-          ]
-        }
+      "description": "Stores items within an order. Includes denormalized 'orderId' for authorization independence."
+    },
+    "/mineral_waters/{mineralWaterId}/reviews/{reviewId}": {
+      "schema": {
+        "$ref": "#/backend/entities/Review"
       },
-      {
-        "path": "/orders/{orderId}/delivery_feedback/{deliveryFeedbackId}",
-        "definition": {
-          "entityName": "DeliveryFeedback",
-          "schema": {
-            "$ref": "#/backend/entities/DeliveryFeedback"
-          },
-          "description": "Stores delivery feedback for orders. Includes denormalized 'orderId' for authorization independence.",
-          "params": [
-            {
-              "name": "orderId",
-              "description": "The unique identifier for the order."
-            },
-            {
-              "name": "deliveryFeedbackId",
-              "description": "The unique identifier for the delivery feedback."
-            }
-          ]
-        }
-      }
-    ],
-    "reasoning": "The Firestore structure is designed to manage user data, mineral water products, subscriptions, orders, reviews, and delivery feedback for the AquaSource application. It leverages path-based ownership for user-related data and denormalization to ensure authorization independence and efficient data retrieval. The structure enables secure list operations through structural segregation. The design focuses on clarity, predictability, and consistency.\n\nUser data is stored under `/users/{userId}` allowing easy management and security rules based on `request.auth.uid`. Subcollections for user-specific data like subscriptions and orders are nested under the user document, further simplifying security rules. Mineral water products are stored in a flat `/mineral_waters` collection. \n\nReviews are stored in `/mineral_waters/{mineralWaterId}/reviews/{reviewId}`, ensuring each mineral water has a list of all reviews.\n\nOrders and DeliveryFeedbacks are managed in separate collections associated with Users. This allows for efficient querying and management of orders and related feedback.\n\nAuthorization Independence is achieved by leveraging the hierarchical structure of collections like `/users/{userId}/subscriptions/{subscriptionId}`. Security rules can be written to allow access only to the authenticated user (`request.auth.uid == userId`).\n\nQAPs (Rules are not Filters) is supported by the design as the structure enables secure list operations by segregating data based on ownership. Listing subscriptions or orders under a user is naturally secured by the path structure `/users/{userId}/subscriptions` and `/users/{userId}/orders`."
+      "description": "Stores reviews for mineral water products. Includes denormalized 'mineralWaterId' for authorization independence."
+    },
+    "/orders/{orderId}/delivery_feedback/{deliveryFeedbackId}": {
+      "schema": {
+        "$ref": "#/backend/entities/DeliveryFeedback"
+      },
+      "description": "Stores delivery feedback for orders. Includes denormalized 'orderId' for authorization independence."
+    }
   }
 }
