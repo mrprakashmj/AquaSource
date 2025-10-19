@@ -41,7 +41,7 @@ function OrderCard({ order, onDelete }: { order: Order, onDelete: (orderId: stri
         <div>
           <CardTitle className="font-headline text-xl">Order #{order.id.slice(0, 7)}</CardTitle>
           <CardDescription>
-            {order.orderDate ? new Date(order.orderDate.seconds * 1000).toLocaleDateString() : 'Date not available'}
+            {order.orderDate ? new Date(order.orderDate).toLocaleDateString() : 'Date not available'}
           </CardDescription>
         </div>
         <div className="flex items-center gap-2">
@@ -96,7 +96,7 @@ export default function OrdersPage() {
         try {
             const localOrders = JSON.parse(localStorage.getItem('userOrders') || '[]');
             const userOrders = localOrders.filter((order: Order) => order.userId === user.uid);
-            setOrders(userOrders);
+            setOrders(userOrders.sort((a, b) => new Date(b.orderDate).getTime() - new Date(a.orderDate).getTime()));
         } catch (e) {
             setError("Failed to load orders from your device.");
         } finally {

@@ -70,7 +70,7 @@ export function CustomerDetailsDialog({ isOpen, onOpenChange, product }: Custome
         const newOrder: Order = {
           id: `order-${Date.now()}`,
           userId: user.uid,
-          orderDate: { seconds: Math.floor(Date.now() / 1000) }, // Mimic Firestore timestamp
+          orderDate: new Date().toISOString(), // Using ISO string for cross-browser compatibility
           totalAmount: product.price,
           items: [newOrderItem],
           customerDetails: data,
