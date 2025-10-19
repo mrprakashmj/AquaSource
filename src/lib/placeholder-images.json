@@ -3,49 +3,49 @@
     {
       "id": "hero",
       "description": "A well-lit, modern storefront or interior of a shop specializing in premium bottled waters.",
-      "imageUrl": "/images/hero.jpg",
+      "imageUrl": "https://plus.unsplash.com/premium_photo-1737362946604-5b0d174dab40?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8bWluZXJhbCUyMHdhdGVyJTIwYmlnfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=600",
       "imageHint": "water shop"
     },
     {
       "id": "product-alpine-pure",
       "description": "A sleek glass bottle of Alpine Pure mineral water, glistening with condensation, set against a backdrop of snowy mountain peaks.",
-      "imageUrl": "/images/product-alpine-pure.jpg",
+      "imageUrl": "https://images.unsplash.com/photo-1616118132534-381148898bb4?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8bWluZXJhbCUyMHdhdGVyJTIwYmlnfGVufDB8fDB8fHwy&auto=format&fit=crop&q=60&w=600",
       "imageHint": "bottle mountains"
     },
     {
       "id": "product-vulcan-spring",
       "description": "A dark, elegant bottle of Vulcan Spring water, with subtle hints of red and orange light reflecting off its surface, suggesting volcanic origins.",
-      "imageUrl": "/images/product-vulcan-spring.jpg",
+      "imageUrl": "https://images.unsplash.com/photo-1553563464-84d8f3a13151?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "dark bottle"
     },
     {
       "id": "product-ocean-deep",
       "description": "A bottle of Ocean Deep mineral water, with a deep blue tint, appearing as if submerged in the ocean with light filtering from above.",
-      "imageUrl": "/images/product-ocean-deep.jpg",
+      "imageUrl": "https://images.unsplash.com/photo-1526081260226-d414a487a80b?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "blue water"
     },
     {
       "id": "product-meadow-mist",
       "description": "A clear bottle of Meadow Mist water standing in a lush, green field with morning dew on the grass.",
-      "imageUrl": "/images/product-meadow-mist.jpg",
+      "imageUrl": "https://images.unsplash.com/photo-1588253579899-2c045dc357d8?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "bottle grass"
     },
     {
       "id": "product-glacial-flow",
       "description": "A bottle of Glacial Flow water with a light blue hue, next to a piece of clear ice, on a rocky surface.",
-      "imageUrl": "/images/product-glacial-flow.jpg",
+      "imageUrl": "https://images.unsplash.com/photo-1639256150782-ecdb00b01e84?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bWluZXJhbCUyMHdhdGVyfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=600",
       "imageHint": "bottle ice"
     },
     {
       "id": "product-earth-essence",
       "description": "A bottle of Earth's Essence water with an earthy-toned label, resting on a mossy rock in a forest.",
-      "imageUrl": "/images/product-earth-essence.jpg",
+      "imageUrl": "https://images.unsplash.com/photo-1598600827667-feb140e51e20?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fG1pbmVyYWwlMjB3YXRlcnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=600",
       "imageHint": "bottle forest"
     },
     {
       "id": "sustainability-page",
       "description": "A pristine river flowing through a lush green forest, symbolizing our commitment to protecting natural water sources.",
-      "imageUrl": "/images/sustainability-page.jpg",
+      "imageUrl": "https://images.unsplash.com/photo-1639256150782-ecdb00b01e84?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bWluZXJhbCUyMHdhdGVyfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=600",
       "imageHint": "river forest"
     },
     {
