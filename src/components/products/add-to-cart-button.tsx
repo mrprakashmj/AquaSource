@@ -2,23 +2,23 @@
 
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { Product } from '@/lib/types';
 import { ShoppingCart } from 'lucide-react';
 
 interface AddToCartButtonProps {
-  product: Product;
+  productId: string;
+  productName: string;
 }
 
-export default function AddToCartButton({ product }: AddToCartButtonProps) {
+export default function AddToCartButton({ productId, productName }: AddToCartButtonProps) {
   const { toast } = useToast();
 
   const handleAddToCart = () => {
     toast({
       title: 'Added to Cart!',
-      description: `${product.name} has been added to your cart.`,
+      description: `${productName} has been added to your cart.`,
     });
     // In a real app, you would add the product to a shopping cart state here.
-    console.log(`Product added:`, product);
+    console.log(`Product added:`, { id: productId, name: productName });
   };
 
   return (

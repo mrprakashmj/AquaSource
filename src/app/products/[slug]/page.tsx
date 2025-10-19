@@ -95,7 +95,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                         <RadioGroupItem value="subscribe" id="subscribe" />
                     </Label>
                 </RadioGroup>
-                <AddToCartButton product={product} />
+                <AddToCartButton productId={product.id} productName={product.name} />
             </CardContent>
           </Card>
 
