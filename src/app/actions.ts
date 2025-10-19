@@ -1,3 +1,4 @@
+
 "use server";
 
 import {
@@ -6,7 +7,8 @@ import {
   type WaterFinderQuizOutput,
 } from "@/ai/flows/water-finder-quiz";
 import { UserCredential, createUserWithEmailAndPassword } from "firebase/auth";
-import { doc, setDoc, collection, addDoc, serverTimestamp, getFirestore, initializeApp, getApps, getApp } from "firebase/firestore";
+import { doc, setDoc, collection, addDoc, serverTimestamp, getFirestore } from "firebase/firestore";
+import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { firebaseConfig } from "@/firebase/config";
 import { products } from "@/lib/products";
