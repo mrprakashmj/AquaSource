@@ -2,14 +2,14 @@ import { products } from "@/lib/products";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { placeholderImages } from "@/lib/placeholder-images";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Check, ChevronRight, Droplet } from "lucide-react";
+import { Check, ChevronRight, Droplet, ShoppingCart } from "lucide-react";
 import ProductReviews from "@/components/products/product-reviews";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import DeliverySlotPicker from "@/components/products/delivery-slot-picker";
+import AddToCartButton from "@/components/products/add-to-cart-button";
 
 export default function ProductDetailPage({ params }: { params: { slug: string } }) {
   const product = products.find((p) => p.slug === params.slug);
@@ -95,7 +95,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                         <RadioGroupItem value="subscribe" id="subscribe" />
                     </Label>
                 </RadioGroup>
-                <Button size="lg" className="w-full font-headline text-lg mt-4">Add to Cart</Button>
+                <AddToCartButton product={product} />
             </CardContent>
           </Card>
 
